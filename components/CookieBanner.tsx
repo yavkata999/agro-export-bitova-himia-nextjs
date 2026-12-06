@@ -14,7 +14,7 @@ export default function CookieBanner({ onAccept, onDecline }: CookieBannerProps)
                     <h3 className={styles.title}>Ние ценим вашата поверителност</h3>
                     <p className={styles.text}>
                         Използваме бисквитки (cookies), за да анализираме трафика и да подобрим вашето преживяване на нашия B2B портал.
-                        С натискането на "Приемам", вие се съгласявате с нашата{' '}
+                        С натискането на &quot;Приемам&quot;, вие се съгласявате с нашата{' '}
                         <Link href="/politika-za-zashtita-na-lichnite-danni" className={styles.link}>
                             Политика за поверителност
                         </Link>.

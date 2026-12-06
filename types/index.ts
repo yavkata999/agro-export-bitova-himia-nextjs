@@ -8,6 +8,9 @@ export interface Product {
 
     seoTitle?: string;
     seoDescription?: string;
+    price?: string;
+    priceNote?: string;
+    priceNoteExtra?: string;
     shortDescription?: string;
     marketingDescription?: string;
     features?: string[];

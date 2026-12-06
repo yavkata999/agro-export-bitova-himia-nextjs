@@ -50,6 +50,36 @@ export default function ProductDetail({ product }: { product: Product }) {
                         <span>✓ Цени на едро</span>
                     </div>
 
+                    {product.price && (
+                        <div className={styles.priceContainer}>
+                            <div className={styles.priceMain}>
+                                <span className={styles.priceValue}>{product.price}</span>
+                            </div>
+                            {product.priceNote && (
+                                <div className={styles.priceNote}>
+                                    {/* SVG info icon for a professional touch */}
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                    </svg>
+                                    {product.priceNote}
+                                </div>
+                            )}
+                            {product.priceNoteExtra && (
+                                <div className={styles.priceNote}>
+                                    {/* SVG info icon for a professional touch */}
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                    </svg>
+                                    {product.priceNoteExtra}
+                                </div>
+                            )}
+                        </div>
+                    )}
+
                     {product.shortDescription && (
                         <p className={styles.shortDescription}>{product.shortDescription}</p>
                     )}
@@ -65,7 +95,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                         </div>
                     )}
 
-                    <div className={styles.marketingDescription} dangerouslySetInnerHTML={{ __html: (product.marketingDescription || product.description).replace(/\n/g, '<br/>') }} />
+                    <div className={styles.marketingDescription} dangerouslySetInnerHTML={{ __html: (product.description).replace(/\n/g, '<br/>') }} />
 
                     {product.features && product.features.length > 0 && (
                         <div className={styles.featuresSection}>

@@ -208,6 +208,48 @@
     margin-bottom: 1.5rem;
 }
 
+/* =========================================
+   PREMIUM PRICE BLOCK
+   ========================================= */
+.priceContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    /* Tighter gap so the note visually attaches to the price */
+    margin: 1.5rem 0 2rem 0;
+    /* Keeps the breathing room above and below */
+}
+
+.priceMain {
+    display: flex;
+    align-items: baseline;
+}
+
+.priceValue {
+    font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.priceNote {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.875rem;
+    color: #64748b;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Keeps the icon perfectly aligned with the text */
+.priceNote svg {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    opacity: 0.7;
+}
+
 /* B2B Trust Signal Bar */
 .trustBadges {
     display: flex;
