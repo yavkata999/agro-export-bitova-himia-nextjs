@@ -112,10 +112,4 @@
     .title {
         font-size: 1.1rem;
     }
-
-    .description {
-        text-align: justify;
-        /* Justified on mobile as requested */
-        hyphens: auto;
-    }
 }

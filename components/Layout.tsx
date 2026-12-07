@@ -1,13 +1,9 @@
-import React from 'react';
+import type { ReactNode } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import styles from '@/styles/Layout.module.css';
 
-interface LayoutProps {
-    children: React.ReactNode;
-}
-
-export default function Layout({ children }: LayoutProps) {
+export default function Layout({ children }: { children: ReactNode }) {
     return (
         <div className={styles.container}>
             <Header />

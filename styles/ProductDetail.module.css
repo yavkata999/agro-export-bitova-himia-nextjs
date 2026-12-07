@@ -1,0 +1,413 @@
+/* =========================================
+   PRODUCT DETAIL PAGE ([slug])
+   ========================================= */
+.crumbBar {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    padding: 0 20px;
+}
+
+.detailContainer {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    /* Slightly wider image column */
+    gap: 5rem;
+    align-items: start;
+}
+
+.imageColumn {
+    width: 100%;
+}
+
+.imageStickyWrapper {
+    position: sticky;
+    top: 110px;
+    /* Image follows while reading long descriptions */
+    background: #f8fafc;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    padding: 3rem;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.detailImage {
+    object-fit: contain;
+}
+
+.infoColumn {
+    display: flex;
+    flex-direction: column;
+}
+
+.tagsWrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.detailCategory {
+    background: var(--color-primary);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.brandTag {
+    background: #f1f5f9;
+    color: #334155;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid #cbd5e1;
+}
+
+.detailTitle {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+/* =========================================
+   PREMIUM PRICE BLOCK
+   ========================================= */
+.priceContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    /* Tighter gap so the note visually attaches to the price */
+    margin: 1.5rem 0 2rem 0;
+    /* Keeps the breathing room above and below */
+}
+
+.priceMain {
+    display: flex;
+    align-items: baseline;
+}
+
+.priceValue {
+    font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.priceNote {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.875rem;
+    color: #64748b;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Keeps the icon perfectly aligned with the text */
+.priceNote svg {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    opacity: 0.7;
+}
+
+/* B2B Trust Signal Bar */
+.trustBadges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.trustBadges span {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #059669;
+    /* Trust/Success Green */
+    display: flex;
+    align-items: center;
+}
+
+.shortDescription {
+    font-size: 1.2rem;
+    color: #334155;
+    line-height: 1.6;
+    font-weight: 500;
+    margin-bottom: 2rem;
+}
+
+/* Marketing Grid */
+.benefitsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 2.5rem;
+}
+
+.benefitItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.4;
+}
+
+.checkIcon {
+    width: 18px;
+    height: 18px;
+    color: #059669;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #475569;
+    margin-bottom: 3rem;
+}
+
+.featuresSection h2 {
+    font-size: 1.35rem;
+    color: #0f172a;
+    margin-bottom: 1.25rem;
+}
+
+.featuresList {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.featuresList li::marker {
+    color: var(--color-primary);
+}
+
+.featuresList li {
+    margin-bottom: 0.75rem;
+    color: #475569;
+    font-size: 1.05rem;
+}
+
+.usageBox {
+    background: #eff6ff;
+    /* Soft blue background */
+    border-left: 5px solid var(--color-primary);
+    padding: 1.75rem;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 2.5rem;
+}
+
+.usageTitle {
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+/* Document Button (ИЛБ) - Desktop (Smaller, subtle) */
+.docBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin-bottom: 2.5rem;
+    transition: all 0.2s ease;
+    width: max-content;
+}
+
+.docBtn:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    color: #0f172a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.docIcon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary);
+}
+
+/* CTA Action Area */
+.actionArea {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.primaryBtn,
+.secondaryBtn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.15rem 2rem;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    width: 100%;
+    cursor: pointer;
+}
+
+.primaryBtn {
+    background: var(--color-primary);
+    color: white;
+    border: 2px solid var(--color-primary);
+}
+
+.primaryBtn:hover {
+    background: #004d80;
+    border-color: #004d80;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 85, 153, 0.25);
+}
+
+.secondaryBtn {
+    background: white;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+
+.secondaryBtn:hover {
+    background: #f8fafc;
+    transform: translateY(-2px);
+}
+
+.description p {
+    margin-bottom: 1.25rem;
+}
+
+.description strong {
+    color: #0f172a;
+}
+
+.description ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.description li {
+    margin-bottom: 0.4rem;
+}
+
+@media (max-width: 1024px) {
+    .detailContainer {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .imageStickyWrapper {
+        position: relative;
+        top: 0;
+        max-height: 450px;
+    }
+}
+
+@media (max-width: 968px) {
+    .crumbBar {
+        margin-top: 1.25rem;
+    }
+
+    .detailContainer {
+        margin: 0 auto 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .detailTitle {
+        font-size: 2rem;
+        text-align: left;
+    }
+
+    .benefitsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Restore the larger, touch-friendly doc button size for Mobile */
+    .docBtn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.85rem 1.25rem;
+        font-size: 1rem;
+        font-weight: 700;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    .docIcon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .actionArea {
+        flex-direction: column;
+    }
+}
+
+.description > :last-child {
+    margin-bottom: 0;
+}
+
+/* Related products */
+.related {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    padding: 3rem 20px 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.relatedHeader {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.relatedHeader h2 {
+    font-size: 1.5rem;
+    color: #0f172a;
+}
+
+.relatedHeader a {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.relatedGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2rem;
+}

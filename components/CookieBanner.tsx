@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { site } from '@/config/site';
 import styles from '@/styles/CookieBanner.module.css';
 
 interface CookieBannerProps {
@@ -15,7 +16,7 @@ export default function CookieBanner({ onAccept, onDecline }: CookieBannerProps)
                     <p className={styles.text}>
                         Използваме бисквитки (cookies), за да анализираме трафика и да подобрим вашето преживяване на нашия B2B портал.
                         С натискането на &quot;Приемам&quot;, вие се съгласявате с нашата{' '}
-                        <Link href="/politika-za-zashtita-na-lichnite-danni" className={styles.link}>
+                        <Link href={site.privacyPolicyPath} className={styles.link}>
                             Политика за поверителност
                         </Link>.
                     </p>

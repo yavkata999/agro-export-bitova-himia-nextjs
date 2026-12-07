@@ -1,25 +1,20 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import Distributors from '../pages/distributors';
 
-// Mock the email hook
 jest.mock('../hooks/useEmailForm', () => ({
-    useEmailForm: () => ({
-        handleSubmit: jest.fn((e) => e.preventDefault()),
-        isLoading: false,
-        isSuccess: false,
-        error: null
-    })
+    useEmailForm: () => ({ handleSubmit: jest.fn((e) => e.preventDefault()), isLoading: false, isSuccess: false, error: null }),
 }));
 
-describe('Distributors Page', () => {
-    it('renders B2B messaging correctly', () => {
+describe('Distributors page', () => {
+    it('renders the B2B pitch', () => {
         render(<Distributors />);
-        expect(screen.getByText('Разширете бизнеса си с нас')).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 1, name: /Станете част от мрежата/ })).toBeInTheDocument();
     });
 
-    it('contains the EmailJS compatible form', () => {
-        render(<Distributors />);
-        expect(screen.getByLabelText(/Име на фирмата/i)).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: /Изпрати запитване/i })).toBeInTheDocument();
+    it('has the distributor form with its hidden form type', () => {
+        const { container } = render(<Distributors />);
+        expect(screen.getByLabelText(/Име на фирмата/)).toBeRequired();
+        expect(screen.getByRole('button', { name: 'Заявете цени на едро' })).toBeInTheDocument();
+        expect(container.querySelector('input[name="form_type"]')).toHaveValue('ЗАЯВКА ЗА ДИСТРИБУТОР НА GRUPA INCO');
     });
 });

@@ -1,0 +1,40 @@
+# Apache / cPanel settings for the static site. This file is copied into ./out on every build.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+# "products" is both a page (products.html) and a folder (products/...).
+# Without this Apache would redirect /products to /products/ and show an error.
+DirectorySlash Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # /about/ -> /about (only when about.html exists)
+    RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+    RewriteRule ^(.+?)/$ /$1 [R=301,L]
+
+    # /about -> about.html, /products/x -> products/x.html
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+    RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>
+
+<IfModule mod_headers.c>
+    # JS, CSS and fonts have a content hash in their file name, so browsers may keep them for a year.
+    <FilesMatch "\.(js|css|woff2?)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    # Pages always revalidate so visitors see changes right after an upload.
+    <FilesMatch "\.(html|xml|txt)$">
+        Header set Cache-Control "public, max-age=0, must-revalidate"
+    </FilesMatch>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

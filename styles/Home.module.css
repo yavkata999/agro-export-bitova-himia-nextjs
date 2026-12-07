@@ -90,6 +90,51 @@
     border-color: var(--color-text);
 }
 
+.brands {
+    max-width: var(--container-width);
+    margin: 4rem auto;
+    padding: 0 20px;
+}
+
+.brands h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.brandGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.brandCard {
+    display: block;
+    height: 100%;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.brandCard:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.08);
+}
+
+.brandCard strong {
+    display: block;
+    color: var(--color-primary);
+    font-size: 1.15rem;
+    margin-bottom: 0.35rem;
+}
+
+.brandCard span {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
 /* Mobile Responsive */
 @media (max-width: 768px) {
     .hero {
@@ -102,9 +147,6 @@
 
     .heroSubtitle {
         font-size: 1.1rem;
-        text-align: justify;
-        hyphens: auto;
-        -webkit-hyphens: auto;
     }
 
     .heroActions {
@@ -113,5 +155,27 @@
 
     .grid {
         grid-template-columns: 1fr;
+    }
+
+    .brands h2 {
+        font-size: 1.6rem;
+    }
+
+    .brandGrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+
+    .brandCard {
+        padding: 0.9rem 1rem;
+        text-align: center;
+    }
+
+    .brandCard strong {
+        margin-bottom: 0;
+    }
+
+    .brandCard span {
+        display: none;
     }
 }

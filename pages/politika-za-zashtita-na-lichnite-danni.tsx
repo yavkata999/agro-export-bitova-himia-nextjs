@@ -1,14 +1,16 @@
-import Head from 'next/head';
+import Seo from '@/components/Seo';
+import { site } from '@/config/site';
 import styles from '@/styles/Policy.module.css';
 
-export default function GDPR() {
+export default function PrivacyPolicy() {
+  const { company } = site;
   return (
     <>
-      <Head>
-        <title>Политика за защита на личните данни | Bitova-Himia.com</title>
-        <meta name="description" content="Задължителна информация за правата на лицата по защита на личните данни (Privacy Policy) при използване на платформата Bitova-Himia.com, собственост на Агро Експорт-Импорт ООД." />
-        <link rel="canonical" href={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://bitova-himia.com'}/politika-za-zashtita-na-lichnite-danni`} />
-      </Head>
+      <Seo
+        title="Политика за защита на личните данни | Bitova-Himia.com"
+        description="Как Агро Експорт-Импорт ООД събира, обработва и защитава личните данни на посетителите на Bitova-Himia.com и какви са Вашите права."
+        path={site.privacyPolicyPath}
+      />
 
       <div className={styles.container}>
         <h1 className={styles.title}>Политика за защита на личните данни</h1>
@@ -25,11 +27,11 @@ export default function GDPR() {
 
           <h2>Информация относно Администратора на лични данни</h2>
           <ul>
-            <li><strong>Наименование:</strong> &quot;Агро Експорт-Импорт&quot; ООД</li>
-            <li><strong>ЕИК:</strong> 103164689</li>
-            <li><strong>Седалище и адрес на управление:</strong> гр. Варна, ул. &quot;Иван Аксаков&quot; № 26</li>
-            <li><strong>Данни за кореспонденция:</strong> гр. Варна, ул. &quot;Орех&quot; №2</li>
-            <li><strong>E-mail:</strong> agro_export@abv.bg</li>
+            <li><strong>Наименование:</strong> {company.legalName}</li>
+            <li><strong>ЕИК:</strong> {company.eik}</li>
+            <li><strong>Седалище и адрес на управление:</strong> {company.registeredAddress}</li>
+            <li><strong>Данни за кореспонденция:</strong> {company.postalAddress}</li>
+            <li><strong>E-mail:</strong> {company.email}</li>
           </ul>
 
           <h2>Информация относно компетентния надзорен орган</h2>

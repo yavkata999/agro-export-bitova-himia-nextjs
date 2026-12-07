@@ -1,4 +1,3 @@
-import React from 'react';
 import styles from '@/styles/Form.module.css';
 
 interface Props {
@@ -8,13 +7,7 @@ interface Props {
 }
 
 export default function FormAlert({ isSuccess, error, successMessage = 'Запитването е изпратено успешно!' }: Props) {
-    if (isSuccess) {
-        return <div className={styles.alertSuccess}>{successMessage}</div>;
-    }
-
-    if (error) {
-        return <div className={styles.alertError}>{error}</div>;
-    }
-
+    if (isSuccess) return <div role="status" className={styles.alertSuccess}>{successMessage}</div>;
+    if (error) return <div role="alert" className={styles.alertError}>{error}</div>;
     return null;
 }
